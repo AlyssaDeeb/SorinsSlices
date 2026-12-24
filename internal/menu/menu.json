@@ -1,0 +1,46 @@
+{
+  "tax_rate_bp": 650,
+  "max_subtotal_cents": 100000,
+  "items": [
+    {
+      "id": "pizza",
+      "name": "pizza",
+      "sizes": [
+        {"id": "small", "name": "Small", "base_cents": 500},
+        {"id": "medium", "name": "Medium", "base_cents": 700},
+        {"id": "large", "name": "Large", "base_cents": 1200}
+      ]
+    }
+  ],
+  "topping_tiers": [
+    {"id": "basic", "name": "Basic", "rate_bp": 800},
+    {"id": "premium", "name": "Premium", "rate_bp": 1100}
+  ],
+  "toppings": [
+    {"id": "pepperoni", "name": "pepperoni", "tier": "basic"},
+    {"id": "sausage", "name": "sausage", "tier": "basic"},
+    {"id": "extra-cheese", "name": "extra cheese", "tier": "basic"},
+    {"id": "onions", "name": "onions", "tier": "basic"},
+    {"id": "black-olives", "name": "black olives", "tier": "basic"},
+    {"id": "green-peppers", "name": "green peppers", "tier": "basic"},
+    {"id": "bacon", "name": "bacon", "tier": "premium"},
+    {"id": "chicken", "name": "chicken", "tier": "premium"},
+    {"id": "garlic", "name": "garlic", "tier": "premium"},
+    {"id": "artichoke-hearts", "name": "artichoke hearts", "tier": "premium"},
+    {"id": "sun-dried-tomatoes", "name": "sun-dried tomatoes", "tier": "premium"},
+    {"id": "pineapple", "name": "pineapple", "tier": "premium"}
+  ],
+  "promos": [
+    {
+      "code": "ILOVEPIZZA",
+      "effect": {"kind": "percent_off", "amount": 1000},
+      "conflicts_with": ["SAVE5"]
+    },
+    {
+      "code": "SAVE5",
+      "condition": {"kind": "subtotal_over", "amount": 2000},
+      "effect": {"kind": "amount_off", "amount": 500},
+      "conflicts_with": ["ILOVEPIZZA"]
+    }
+  ]
+}
