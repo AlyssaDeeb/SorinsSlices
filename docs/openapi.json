@@ -1,0 +1,2578 @@
+{
+  "info": {
+    "description": "Money is whole cents. Every error has the same shape: a code, a message and a list of details.",
+    "title": "Sorin's Slices order service",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/kitchen/orders": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "orders": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "order": {
+                            "properties": {
+                              "lines": {
+                                "items": {
+                                  "properties": {
+                                    "item": {
+                                      "type": "string"
+                                    },
+                                    "quantity": {
+                                      "type": "integer"
+                                    },
+                                    "size": {
+                                      "type": "string"
+                                    },
+                                    "toppings": {
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "type": "array"
+                                    }
+                                  },
+                                  "required": [
+                                    "item",
+                                    "quantity",
+                                    "toppings"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "promo_codes": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
+                              "tip": {
+                                "properties": {
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "lines",
+                              "tip"
+                            ],
+                            "type": "object"
+                          },
+                          "price": {
+                            "properties": {
+                              "bill_cents": {
+                                "type": "integer"
+                              },
+                              "discount_cents": {
+                                "type": "integer"
+                              },
+                              "lines": {
+                                "items": {
+                                  "properties": {
+                                    "base_cents": {
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "quantity": {
+                                      "type": "integer"
+                                    },
+                                    "toppings": {
+                                      "items": {
+                                        "properties": {
+                                          "cents": {
+                                            "type": "integer"
+                                          },
+                                          "id": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "name",
+                                          "cents"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    },
+                                    "total_cents": {
+                                      "type": "integer"
+                                    },
+                                    "unit_cents": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "quantity",
+                                    "base_cents",
+                                    "toppings",
+                                    "unit_cents",
+                                    "total_cents"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "problems": {
+                                "items": {
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "line": {
+                                      "type": "integer"
+                                    },
+                                    "message": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "message"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "promos": {
+                                "items": {
+                                  "properties": {
+                                    "applied": {
+                                      "type": "boolean"
+                                    },
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "describe": {
+                                      "type": "string"
+                                    },
+                                    "discount_cents": {
+                                      "type": "integer"
+                                    },
+                                    "reason": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "describe",
+                                    "applied",
+                                    "discount_cents"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "subtotal_cents": {
+                                "type": "integer"
+                              },
+                              "tax_cents": {
+                                "type": "integer"
+                              },
+                              "tip_cents": {
+                                "type": "integer"
+                              },
+                              "total_cents": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "lines",
+                              "subtotal_cents",
+                              "discount_cents",
+                              "tax_cents",
+                              "bill_cents",
+                              "tip_cents",
+                              "total_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "status": {
+                            "enum": [
+                              "not_started",
+                              "started",
+                              "ready_for_pickup",
+                              "delivered",
+                              "cancelled"
+                            ],
+                            "type": "string"
+                          },
+                          "status_label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "status",
+                          "status_label",
+                          "order",
+                          "price"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "orders"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "It worked. For a new order, this is a retry and the order was made earlier."
+          }
+        },
+        "summary": "Lists the orders.",
+        "tags": [
+          "Kitchen"
+        ]
+      }
+    },
+    "/api/v1/kitchen/orders/{id}/advance": {
+      "post": {
+        "parameters": [
+          {
+            "description": "The order's ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "to": {
+                    "enum": [
+                      "not_started",
+                      "started",
+                      "ready_for_pickup",
+                      "delivered",
+                      "cancelled"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "to"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "properties": {
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "item": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "size": {
+                                "type": "string"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "item",
+                              "quantity",
+                              "toppings"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promo_codes": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "tip": {
+                          "properties": {
+                            "mode": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "tip"
+                      ],
+                      "type": "object"
+                    },
+                    "price": {
+                      "properties": {
+                        "bill_cents": {
+                          "type": "integer"
+                        },
+                        "discount_cents": {
+                          "type": "integer"
+                        },
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "base_cents": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "properties": {
+                                    "cents": {
+                                      "type": "integer"
+                                    },
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "cents"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "total_cents": {
+                                "type": "integer"
+                              },
+                              "unit_cents": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "quantity",
+                              "base_cents",
+                              "toppings",
+                              "unit_cents",
+                              "total_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "problems": {
+                          "items": {
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "line": {
+                                "type": "integer"
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "message"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promos": {
+                          "items": {
+                            "properties": {
+                              "applied": {
+                                "type": "boolean"
+                              },
+                              "code": {
+                                "type": "string"
+                              },
+                              "describe": {
+                                "type": "string"
+                              },
+                              "discount_cents": {
+                                "type": "integer"
+                              },
+                              "reason": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "describe",
+                              "applied",
+                              "discount_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "subtotal_cents": {
+                          "type": "integer"
+                        },
+                        "tax_cents": {
+                          "type": "integer"
+                        },
+                        "tip_cents": {
+                          "type": "integer"
+                        },
+                        "total_cents": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "subtotal_cents",
+                        "discount_cents",
+                        "tax_cents",
+                        "bill_cents",
+                        "tip_cents",
+                        "total_cents"
+                      ],
+                      "type": "object"
+                    },
+                    "status": {
+                      "enum": [
+                        "not_started",
+                        "started",
+                        "ready_for_pickup",
+                        "delivered",
+                        "cancelled"
+                      ],
+                      "type": "string"
+                    },
+                    "status_label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "status",
+                    "status_label",
+                    "order",
+                    "price"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "It worked. For a new order, this is a retry and the order was made earlier."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "No order has that ID."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The move isn't allowed from the order's status, the totals don't agree, or the retry key was used for a different order."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The request is wrong. Every problem is listed in details."
+          }
+        },
+        "summary": "Moves an order to the next status.",
+        "tags": [
+          "Kitchen"
+        ]
+      }
+    },
+    "/api/v1/menu": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "properties": {
+                          "base_cents": {
+                            "description": "Only when the item has no sizes.",
+                            "type": "integer"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "sizes": {
+                            "items": {
+                              "properties": {
+                                "base_cents": {
+                                  "type": "integer"
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "base_cents"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "max_subtotal_cents": {
+                      "type": "integer"
+                    },
+                    "promos": {
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          },
+                          "condition": {
+                            "properties": {
+                              "amount": {
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "amount"
+                            ],
+                            "type": "object"
+                          },
+                          "conflicts_with": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "effect": {
+                            "properties": {
+                              "amount": {
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "amount"
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "effect"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "tax_rate_bp": {
+                      "type": "integer"
+                    },
+                    "topping_tiers": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "rate_bp": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "rate_bp"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "toppings": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "tier": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "tier"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "tax_rate_bp",
+                    "max_subtotal_cents",
+                    "items",
+                    "topping_tiers",
+                    "toppings",
+                    "promos"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "It worked. For a new order, this is a retry and the order was made earlier."
+          }
+        },
+        "summary": "The menu the builder prices with.",
+        "tags": [
+          "Customer"
+        ]
+      }
+    },
+    "/api/v1/openapi.json": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "It worked. For a new order, this is a retry and the order was made earlier."
+          }
+        },
+        "summary": "This API's definition, in OpenAPI.",
+        "tags": [
+          "Anyone"
+        ]
+      }
+    },
+    "/api/v1/orders": {
+      "post": {
+        "parameters": [
+          {
+            "description": "The retry key. Sending the same key again returns the same order.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "properties": {
+                        "item": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "integer"
+                        },
+                        "size": {
+                          "type": "string"
+                        },
+                        "toppings": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "item",
+                        "quantity",
+                        "toppings"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "promo_codes": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "shown_total_cents": {
+                    "type": "integer"
+                  },
+                  "tip": {
+                    "properties": {
+                      "mode": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "lines",
+                  "tip"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "properties": {
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "item": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "size": {
+                                "type": "string"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "item",
+                              "quantity",
+                              "toppings"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promo_codes": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "tip": {
+                          "properties": {
+                            "mode": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "tip"
+                      ],
+                      "type": "object"
+                    },
+                    "price": {
+                      "properties": {
+                        "bill_cents": {
+                          "type": "integer"
+                        },
+                        "discount_cents": {
+                          "type": "integer"
+                        },
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "base_cents": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "properties": {
+                                    "cents": {
+                                      "type": "integer"
+                                    },
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "cents"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "total_cents": {
+                                "type": "integer"
+                              },
+                              "unit_cents": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "quantity",
+                              "base_cents",
+                              "toppings",
+                              "unit_cents",
+                              "total_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "problems": {
+                          "items": {
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "line": {
+                                "type": "integer"
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "message"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promos": {
+                          "items": {
+                            "properties": {
+                              "applied": {
+                                "type": "boolean"
+                              },
+                              "code": {
+                                "type": "string"
+                              },
+                              "describe": {
+                                "type": "string"
+                              },
+                              "discount_cents": {
+                                "type": "integer"
+                              },
+                              "reason": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "describe",
+                              "applied",
+                              "discount_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "subtotal_cents": {
+                          "type": "integer"
+                        },
+                        "tax_cents": {
+                          "type": "integer"
+                        },
+                        "tip_cents": {
+                          "type": "integer"
+                        },
+                        "total_cents": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "subtotal_cents",
+                        "discount_cents",
+                        "tax_cents",
+                        "bill_cents",
+                        "tip_cents",
+                        "total_cents"
+                      ],
+                      "type": "object"
+                    },
+                    "status": {
+                      "enum": [
+                        "not_started",
+                        "started",
+                        "ready_for_pickup",
+                        "delivered",
+                        "cancelled"
+                      ],
+                      "type": "string"
+                    },
+                    "status_label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "status",
+                    "status_label",
+                    "order",
+                    "price"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "It worked. For a new order, this is a retry and the order was made earlier."
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "properties": {
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "item": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "size": {
+                                "type": "string"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "item",
+                              "quantity",
+                              "toppings"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promo_codes": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "tip": {
+                          "properties": {
+                            "mode": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "tip"
+                      ],
+                      "type": "object"
+                    },
+                    "price": {
+                      "properties": {
+                        "bill_cents": {
+                          "type": "integer"
+                        },
+                        "discount_cents": {
+                          "type": "integer"
+                        },
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "base_cents": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "properties": {
+                                    "cents": {
+                                      "type": "integer"
+                                    },
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "cents"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "total_cents": {
+                                "type": "integer"
+                              },
+                              "unit_cents": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "quantity",
+                              "base_cents",
+                              "toppings",
+                              "unit_cents",
+                              "total_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "problems": {
+                          "items": {
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "line": {
+                                "type": "integer"
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "message"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promos": {
+                          "items": {
+                            "properties": {
+                              "applied": {
+                                "type": "boolean"
+                              },
+                              "code": {
+                                "type": "string"
+                              },
+                              "describe": {
+                                "type": "string"
+                              },
+                              "discount_cents": {
+                                "type": "integer"
+                              },
+                              "reason": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "describe",
+                              "applied",
+                              "discount_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "subtotal_cents": {
+                          "type": "integer"
+                        },
+                        "tax_cents": {
+                          "type": "integer"
+                        },
+                        "tip_cents": {
+                          "type": "integer"
+                        },
+                        "total_cents": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "subtotal_cents",
+                        "discount_cents",
+                        "tax_cents",
+                        "bill_cents",
+                        "tip_cents",
+                        "total_cents"
+                      ],
+                      "type": "object"
+                    },
+                    "status": {
+                      "enum": [
+                        "not_started",
+                        "started",
+                        "ready_for_pickup",
+                        "delivered",
+                        "cancelled"
+                      ],
+                      "type": "string"
+                    },
+                    "status_label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "status",
+                    "status_label",
+                    "order",
+                    "price"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The order was made."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The move isn't allowed from the order's status, the totals don't agree, or the retry key was used for a different order."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The request is wrong. Every problem is listed in details."
+          }
+        },
+        "summary": "Sends an order and returns its ID.",
+        "tags": [
+          "Customer"
+        ]
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The order's ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "properties": {
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "item": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "size": {
+                                "type": "string"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "item",
+                              "quantity",
+                              "toppings"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promo_codes": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "tip": {
+                          "properties": {
+                            "mode": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "tip"
+                      ],
+                      "type": "object"
+                    },
+                    "price": {
+                      "properties": {
+                        "bill_cents": {
+                          "type": "integer"
+                        },
+                        "discount_cents": {
+                          "type": "integer"
+                        },
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "base_cents": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "properties": {
+                                    "cents": {
+                                      "type": "integer"
+                                    },
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "cents"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "total_cents": {
+                                "type": "integer"
+                              },
+                              "unit_cents": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "quantity",
+                              "base_cents",
+                              "toppings",
+                              "unit_cents",
+                              "total_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "problems": {
+                          "items": {
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "line": {
+                                "type": "integer"
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "message"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promos": {
+                          "items": {
+                            "properties": {
+                              "applied": {
+                                "type": "boolean"
+                              },
+                              "code": {
+                                "type": "string"
+                              },
+                              "describe": {
+                                "type": "string"
+                              },
+                              "discount_cents": {
+                                "type": "integer"
+                              },
+                              "reason": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "describe",
+                              "applied",
+                              "discount_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "subtotal_cents": {
+                          "type": "integer"
+                        },
+                        "tax_cents": {
+                          "type": "integer"
+                        },
+                        "tip_cents": {
+                          "type": "integer"
+                        },
+                        "total_cents": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "subtotal_cents",
+                        "discount_cents",
+                        "tax_cents",
+                        "bill_cents",
+                        "tip_cents",
+                        "total_cents"
+                      ],
+                      "type": "object"
+                    },
+                    "status": {
+                      "enum": [
+                        "not_started",
+                        "started",
+                        "ready_for_pickup",
+                        "delivered",
+                        "cancelled"
+                      ],
+                      "type": "string"
+                    },
+                    "status_label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "status",
+                    "status_label",
+                    "order",
+                    "price"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "It worked. For a new order, this is a retry and the order was made earlier."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "No order has that ID."
+          }
+        },
+        "summary": "The order and its status.",
+        "tags": [
+          "Customer"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "description": "The order's ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "properties": {
+                        "item": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "integer"
+                        },
+                        "size": {
+                          "type": "string"
+                        },
+                        "toppings": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "item",
+                        "quantity",
+                        "toppings"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "promo_codes": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "shown_total_cents": {
+                    "type": "integer"
+                  },
+                  "tip": {
+                    "properties": {
+                      "mode": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "lines",
+                  "tip"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "properties": {
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "item": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "size": {
+                                "type": "string"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "item",
+                              "quantity",
+                              "toppings"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promo_codes": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "tip": {
+                          "properties": {
+                            "mode": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "tip"
+                      ],
+                      "type": "object"
+                    },
+                    "price": {
+                      "properties": {
+                        "bill_cents": {
+                          "type": "integer"
+                        },
+                        "discount_cents": {
+                          "type": "integer"
+                        },
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "base_cents": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "properties": {
+                                    "cents": {
+                                      "type": "integer"
+                                    },
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "cents"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "total_cents": {
+                                "type": "integer"
+                              },
+                              "unit_cents": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "quantity",
+                              "base_cents",
+                              "toppings",
+                              "unit_cents",
+                              "total_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "problems": {
+                          "items": {
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "line": {
+                                "type": "integer"
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "message"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promos": {
+                          "items": {
+                            "properties": {
+                              "applied": {
+                                "type": "boolean"
+                              },
+                              "code": {
+                                "type": "string"
+                              },
+                              "describe": {
+                                "type": "string"
+                              },
+                              "discount_cents": {
+                                "type": "integer"
+                              },
+                              "reason": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "describe",
+                              "applied",
+                              "discount_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "subtotal_cents": {
+                          "type": "integer"
+                        },
+                        "tax_cents": {
+                          "type": "integer"
+                        },
+                        "tip_cents": {
+                          "type": "integer"
+                        },
+                        "total_cents": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "subtotal_cents",
+                        "discount_cents",
+                        "tax_cents",
+                        "bill_cents",
+                        "tip_cents",
+                        "total_cents"
+                      ],
+                      "type": "object"
+                    },
+                    "status": {
+                      "enum": [
+                        "not_started",
+                        "started",
+                        "ready_for_pickup",
+                        "delivered",
+                        "cancelled"
+                      ],
+                      "type": "string"
+                    },
+                    "status_label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "status",
+                    "status_label",
+                    "order",
+                    "price"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "It worked. For a new order, this is a retry and the order was made earlier."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "No order has that ID."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The move isn't allowed from the order's status, the totals don't agree, or the retry key was used for a different order."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The request is wrong. Every problem is listed in details."
+          }
+        },
+        "summary": "Replaces the order, while it's Not Started.",
+        "tags": [
+          "Customer"
+        ]
+      }
+    },
+    "/api/v1/orders/{id}/cancel": {
+      "post": {
+        "parameters": [
+          {
+            "description": "The order's ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "properties": {
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "item": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "size": {
+                                "type": "string"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "item",
+                              "quantity",
+                              "toppings"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promo_codes": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "tip": {
+                          "properties": {
+                            "mode": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "tip"
+                      ],
+                      "type": "object"
+                    },
+                    "price": {
+                      "properties": {
+                        "bill_cents": {
+                          "type": "integer"
+                        },
+                        "discount_cents": {
+                          "type": "integer"
+                        },
+                        "lines": {
+                          "items": {
+                            "properties": {
+                              "base_cents": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "toppings": {
+                                "items": {
+                                  "properties": {
+                                    "cents": {
+                                      "type": "integer"
+                                    },
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "cents"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "total_cents": {
+                                "type": "integer"
+                              },
+                              "unit_cents": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "quantity",
+                              "base_cents",
+                              "toppings",
+                              "unit_cents",
+                              "total_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "problems": {
+                          "items": {
+                            "properties": {
+                              "code": {
+                                "type": "string"
+                              },
+                              "line": {
+                                "type": "integer"
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "message"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "promos": {
+                          "items": {
+                            "properties": {
+                              "applied": {
+                                "type": "boolean"
+                              },
+                              "code": {
+                                "type": "string"
+                              },
+                              "describe": {
+                                "type": "string"
+                              },
+                              "discount_cents": {
+                                "type": "integer"
+                              },
+                              "reason": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "describe",
+                              "applied",
+                              "discount_cents"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "subtotal_cents": {
+                          "type": "integer"
+                        },
+                        "tax_cents": {
+                          "type": "integer"
+                        },
+                        "tip_cents": {
+                          "type": "integer"
+                        },
+                        "total_cents": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "lines",
+                        "subtotal_cents",
+                        "discount_cents",
+                        "tax_cents",
+                        "bill_cents",
+                        "tip_cents",
+                        "total_cents"
+                      ],
+                      "type": "object"
+                    },
+                    "status": {
+                      "enum": [
+                        "not_started",
+                        "started",
+                        "ready_for_pickup",
+                        "delivered",
+                        "cancelled"
+                      ],
+                      "type": "string"
+                    },
+                    "status_label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "status",
+                    "status_label",
+                    "order",
+                    "price"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "It worked. For a new order, this is a retry and the order was made earlier."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "No order has that ID."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The move isn't allowed from the order's status, the totals don't agree, or the retry key was used for a different order."
+          }
+        },
+        "summary": "Cancels it, while it's Not Started.",
+        "tags": [
+          "Customer"
+        ]
+      }
+    },
+    "/api/v1/orders/{id}/history": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The order's ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "history": {
+                      "items": {
+                        "properties": {
+                          "at": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "not_started",
+                              "started",
+                              "ready_for_pickup",
+                              "delivered",
+                              "cancelled"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "status",
+                          "at"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "not_started",
+                        "started",
+                        "ready_for_pickup",
+                        "delivered",
+                        "cancelled"
+                      ],
+                      "type": "string"
+                    },
+                    "status_label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "status",
+                    "status_label",
+                    "history"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "It worked. For a new order, this is a retry and the order was made earlier."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "No order has that ID."
+          }
+        },
+        "summary": "Every status the order has had, with the time of each.",
+        "tags": [
+          "Customer"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    }
+  ]
+}
