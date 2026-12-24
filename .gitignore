@@ -1,0 +1,10 @@
+# Build output and local data. None of it belongs in git.
+/build/
+coverage.out
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+
+# The exercise brief. It is the employer's document, so it stays out of the repo.
+*.docx
