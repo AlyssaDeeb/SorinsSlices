@@ -1,6 +1,12 @@
-# Sorin's Slices
+<h1 align="center">Sorin's Slices</h1>
+<p align="center">An order builder and the order service for Sorin's favorite pizza establishment.</p>
+<p align="center"><sub>Go · SQLite</sub></p>
+<p align="center">
+  <a href="https://github.com/AlyssaDeeb/SorinsSlices/actions/workflows/check.yml"><img src="https://github.com/AlyssaDeeb/SorinsSlices/actions/workflows/check.yml/badge.svg" alt="check"></a>
+  <img src="https://img.shields.io/badge/Go-1.26-4a1b2d?logo=go&logoColor=white" alt="Go 1.26">
+</p>
 
-An order builder and the order service for Sorin's favorite pizza establishment. The builder is a command-line program for the customer. The service is its own process, and the two talk over HTTP.
+The builder is a command-line program for the customer. The service is its own process, and the two talk over HTTP.
 
 - [Getting Started](#getting-started)
 - [Testing](#testing)
@@ -359,6 +365,17 @@ stateDiagram-v2
     Started --> Ready: kitchen
     Ready --> Delivered: kitchen
     NotStarted --> Cancelled: customer cancels
+
+    classDef waiting fill:#ebe6dd,stroke:#8d8775,color:#2a2320
+    classDef cooking fill:#f2e7c6,stroke:#b7840c,color:#2a2320
+    classDef ready fill:#dde9de,stroke:#40735d,color:#2a2320
+    classDef done fill:#4a1b2d,stroke:#4a1b2d,color:#fff7f2
+    classDef stopped fill:#f1dccf,stroke:#b75117,color:#2a2320
+    class NotStarted waiting
+    class Started cooking
+    class Ready ready
+    class Delivered done
+    class Cancelled stopped
 ```
 
 **A retry after a timeout**
@@ -411,6 +428,8 @@ I started by defining the rules, requirements, service breakdown and test cases 
 
 An example of AI output that I rejected was the error codes and context displayed to the user. It was initially written to be usable to someone running the application with knowledge of its systems, but if this were a real application, errors that give the user actionable context are more important to me.
 
+I validated running the application by hand and doing happy path for creating a basic order from the customer side and from the kitchen side. This validation checked basic functionality and did not go into manual testing against all requirements.
+
 ## Tests
 
 - **The total is always the subtotal, minus the discount, plus tax, plus tip, and every amount is zero or more.** It's the number the customer pays.
@@ -459,6 +478,15 @@ flowchart LR
     service -.-> pricing
     builder --> draft[("draft.json")]
     service --> db[("slices.db")]
+
+    classDef person fill:#dde9de,stroke:#40735d,color:#2a2320
+    classDef program fill:#4a1b2d,stroke:#4a1b2d,color:#fff7f2
+    classDef shared fill:#eddee4,stroke:#4a1b2d,color:#2a2320
+    classDef stored fill:#f2e7c6,stroke:#b7840c,color:#2a2320
+    class customer,staff person
+    class builder,kitchen,service program
+    class pricing shared
+    class draft,db stored
 ```
 
 The dotted arrows are the same Go code, compiled into both programs.
